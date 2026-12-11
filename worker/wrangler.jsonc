@@ -5,5 +5,21 @@
   "workers_dev": true,
   "vars": {
     "OPENAI_MODEL": "gpt-5.4-mini"
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COMPARE_ATTEMPTS",
+        "class_name": "CompareAttemptGate"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "compare-attempts-v1",
+      "new_sqlite_classes": [
+        "CompareAttemptGate"
+      ]
+    }
+  ]
 }

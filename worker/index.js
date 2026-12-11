@@ -1,18 +1,66 @@
 const ORIGIN="https://ching23kao.github.io";
 const CATALOG="https://raw.githubusercontent.com/ching23kao/Sake-atlas/main/catalog.json";
-const headers={"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Vary":"Origin","Cache-Control":"no-store","Content-Type":"application/json; charset=utf-8"};
+const headers={"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Access-Control-Expose-Headers":"Retry-After","Vary":"Origin","Cache-Control":"no-store","Content-Type":"application/json; charset=utf-8"};
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers});
 async function equal(a,b){const enc=new TextEncoder();const [x,y]=await Promise.all([crypto.subtle.digest("SHA-256",enc.encode(a)),crypto.subtle.digest("SHA-256",enc.encode(b))]);let r=0;const u=new Uint8Array(x),v=new Uint8Array(y);for(let i=0;i<u.length;i++)r|=u[i]^v[i];return r===0}
+const isPin=value=>typeof value==="string"&&/^[0-9]{8}$/.test(value);
+const MIN=60000;
+const WINDOW=10*MIN, IP_LOCK=15*MIN, GLOBAL_LOCK=10*MIN;
+function gateAttempt(state, now, ipHash, valid){
+  state??={global:{n:0,until:0,locked:0},clients:{}};
+  let g=state.global,c=state.clients[ipHash];
+  if(g.locked>now)return {state,changed:false,status:429,retry:Math.ceil((g.locked-now)/1000)};
+  if(c?.locked>now)return {state,changed:false,status:429,retry:Math.ceil((c.locked-now)/1000)};
+  if(valid)return {state,changed:false,status:200};
+  for(const key of Object.keys(state.clients)){
+    const v=state.clients[key];if(Math.max(v.until,v.locked)<=now)delete state.clients[key];
+  }
+  if(g.until<=now)state.global=g={n:0,until:now+WINDOW,locked:0};
+  if(!c||c.until<=now)state.clients[ipHash]=c={n:0,until:now+IP_LOCK,locked:0};
+  c.n++;g.n++;
+  if(c.n>=5)c.locked=now+IP_LOCK;
+  if(g.n>=30)g.locked=now+GLOBAL_LOCK;
+  const locked=Math.max(c.locked,g.locked);
+  return {state,changed:true,status:locked>now?429:401,retry:locked>now?Math.ceil((locked-now)/1000):0};
+}
+export class CompareAttemptGate {
+  constructor(ctx){this.storage=ctx.storage;}
+  async fetch(request){
+    const {ipHash,valid}=await request.json();
+    const result=await this.storage.transaction(async tx=>{
+      const decision=gateAttempt(await tx.get("limits"), Date.now(), ipHash,valid);
+      if(decision.changed)await tx.put("limits",decision.state);
+      return {status:decision.status,retry:decision.retry};
+    });
+    return Response.json(result);
+  }
+}
+async function authorizePin(request,env,pin){
+  const ip=request.headers.get("CF-Connecting-IP");
+  if(!ip||!env.COMPARE_ATTEMPTS)throw Error("gate-unavailable");
+  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ip));
+  const ipHash=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("");
+  const gate=env.COMPARE_ATTEMPTS.get(env.COMPARE_ATTEMPTS.idFromName("compare-pin"));
+  const res=await gate.fetch("https://internal/authorize",{method:"POST",body:JSON.stringify({ipHash,valid:await equal(pin,env.COMPARE_ACCESS_CODE)})});
+  if(!res.ok)throw Error("gate-unavailable");
+  const decision=await res.json();
+  if(![200,401,429].includes(decision.status))throw Error("invalid gate response");
+  return decision;
+}
+
 const norm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/來/g,"来").replace(/龜/g,"亀").replace(/齡/g,"齢").replace(/釀/g,"醸").replace(/黑/g,"黒").replace(/冩|寫/g,"写").replace(/\s/g,"");
 export default {async fetch(request,env){
   const path=new URL(request.url).pathname;
   if(request.headers.get("Origin")&&request.headers.get("Origin")!==ORIGIN)return reply({error:"來源未獲授權"},403);
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
-  if(request.method==="GET"&&(path==="/"||path==="/health"))return reply({service:"sake-atlas-ai",version:"1.0",configured:Boolean(env.OPENAI_API_KEY&&env.COMPARE_ACCESS_CODE&&env.COMPARE_ACCESS_CODE.length>=24)});
+  if(request.method==="GET"&&(path==="/"||path==="/health"))return reply({service:"sake-atlas-ai",version:"1.1",configured:Boolean(env.OPENAI_API_KEY&&isPin(env.COMPARE_ACCESS_CODE)&&env.COMPARE_ATTEMPTS)});
   if(path!=="/compare"||request.method!=="POST")return reply({error:"Not found"},404);
-  if(!env.OPENAI_API_KEY||!env.COMPARE_ACCESS_CODE||env.COMPARE_ACCESS_CODE.length<24)return reply({error:"AI 服務尚未完成設定"},503);
+  if(!env.OPENAI_API_KEY||!isPin(env.COMPARE_ACCESS_CODE)||!env.COMPARE_ATTEMPTS)return reply({error:"AI 服務尚未完成設定"},503);
   const code=request.headers.get("Authorization")||"";
-  if(code.length>1024||!await equal(code,"Bearer "+env.COMPARE_ACCESS_CODE))return reply({error:"請輸入正確的 AI 比較通行碼"},401);
+  if(!/^Bearer [0-9]{8}$/.test(code))return reply({error:"請輸入 8 位數通行碼"},401);
+  let auth;try{auth=await authorizePin(request,env,code.slice(7));}catch{return reply({error:"驗證暫時無法使用，請稍後再試"},503);}
+  if(auth.status===429)return new Response(JSON.stringify({error:"猜錯次數過多，請稍後再試"}),{status:429,headers:{...headers,"Retry-After":String(auth.retry)}});
+  if(auth.status!==200)return reply({error:"請輸入正確的 AI 比較通行碼"},401);
   if(!request.headers.get("Content-Type")?.includes("application/json"))return reply({error:"請使用 JSON"},415);
   let raw;try{const reader=request.body?.getReader();if(!reader)throw Error();let size=0,parts=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>8192){await reader.cancel();return reply({error:"輸入過長"},413)}parts.push(value)}const bytes=new Uint8Array(size);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length}raw=JSON.parse(new TextDecoder().decode(bytes))}catch{return reply({error:"輸入格式錯誤"},400)}
   if(!Array.isArray(raw?.names)||raw.names.length<2||raw.names.length>6||raw.names.some(x=>typeof x!=="string"||!x.trim()||x.length>120))return reply({error:"請輸入 2～6 款清酒，每款名稱最多120字"},400);
