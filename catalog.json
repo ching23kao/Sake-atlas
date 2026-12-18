@@ -4119,5 +4119,18 @@
     "notes": "",
     "examples": "",
     "alias": ""
+  },
+  {
+    "id": "318",
+    "pref": "秋田",
+    "brand": "角右衛門",
+    "brew": "木村酒造",
+    "drank": true,
+    "favorite": false,
+    "rec": "",
+    "rating": 8.3,
+    "notes": "2026/12/18 實飲三みだれ 特別純米，實評 8.3/10。",
+    "examples": "三みだれ 特別純米",
+    "alias": "角右卫门 かくえもん Kakuemon さみだれ Samidare"
   }
 ]
