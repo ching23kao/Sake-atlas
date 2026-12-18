@@ -1720,13 +1720,13 @@
     "pref": "栃木",
     "brand": "七水",
     "brew": "虎屋本店",
-    "drank": false,
+    "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "rating": 7.8,
+    "notes": "2026/12/18 實飲五百萬石 純米60，實評 7.8/10。",
+    "examples": "五百萬石 純米60",
+    "alias": "七水 五百万石 Shichi-Sui Shichisui"
   },
   {
     "id": "134",
@@ -2838,13 +2838,13 @@
     "pref": "京都",
     "brand": "澤屋松本",
     "brew": "松本酒造",
-    "drank": false,
+    "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "rating": 6.5,
+    "notes": "2026/12/18 實飲守破離 五百萬石，實評 6.5/10。",
+    "examples": "守破離 五百萬石",
+    "alias": "澤屋まつもと 沢屋松本 守破離 五百万石 Sawaya Matsumoto Shuhari"
   },
   {
     "id": "220",
