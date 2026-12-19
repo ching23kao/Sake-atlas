@@ -996,9 +996,9 @@
     "favorite": false,
     "rec": "",
     "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "notes": "2026/12/19 實飲特別本釀造，接近 8 分（滿分 10 分）。",
+    "examples": "特別本釀造",
+    "alias": "Nabeshima 特別本醸造"
   },
   {
     "id": "78",
@@ -1174,13 +1174,13 @@
     "pref": "宮城",
     "brand": "一之藏",
     "brew": "一之藏",
-    "drank": false,
+    "drank": true,
     "favorite": false,
     "rec": "",
     "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "notes": "2026/12/19 實飲姬膳，酸甜感很明顯。只喝一小杯 30 ml 的話，可能比鍋島更喜歡，但不太耐喝。",
+    "examples": "姬膳（ひめぜん）",
+    "alias": "一ノ蔵 一ノ藏 一之蔵 姬善 姫膳 Ichinokura Himezen"
   },
   {
     "id": "92",
@@ -4145,5 +4145,18 @@
     "notes": "2026/12/19 實飲 mochimo 50，薄濁，沒很愛。",
     "examples": "mochimo 50 純米大吟釀",
     "alias": "Himenoi mochimo50 姫の井"
+  },
+  {
+    "id": "320",
+    "pref": "三重",
+    "brand": "宮之雪",
+    "brew": "宮崎本店",
+    "drank": true,
+    "favorite": false,
+    "rec": "",
+    "rating": null,
+    "notes": "2026/12/19 實飲山廢仕込 特別純米酒，覺得還好。",
+    "examples": "山廢仕込 特別純米酒",
+    "alias": "宮の雪 宮ノ雪 山廃仕込 Miya no Yuki Miyanoyuki"
   }
 ]
