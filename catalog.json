@@ -189,10 +189,10 @@
     "drank": true,
     "favorite": true,
     "rec": "9+",
-    "rating": null,
-    "notes": "本人確認：很喜歡。",
-    "examples": "酒未來、龍泉",
-    "alias": "Juyondai"
+    "rating": 9.5,
+    "notes": "本人確認：很喜歡。2026/12/18 實飲超極 中取り，實評 9.5/10。",
+    "examples": "酒未來、龍泉、超極 中取り",
+    "alias": "Juyondai 中取"
   },
   {
     "id": "16",
@@ -1967,13 +1967,13 @@
     "pref": "新潟",
     "brand": "あべ",
     "brew": "阿部酒造",
-    "drank": false,
+    "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "rating": 7,
+    "notes": "2026/12/19 實飲赤田 AKADA，實評 7.0/10。",
+    "examples": "赤田 AKADA",
+    "alias": "阿部 Abe あべ 赤田 Akada"
   },
   {
     "id": "153",
@@ -3735,13 +3735,13 @@
     "pref": "高知",
     "brand": "安藝虎",
     "brew": "有光酒造場",
-    "drank": false,
+    "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "rating": 7.8,
+    "notes": "2026/12/19 實飲純米大吟釀 たれくち 生酒，實評 7.8/10。",
+    "examples": "純米大吟釀 たれくち 生酒",
+    "alias": "安芸虎 Akitora 垂口直汲生酒"
   },
   {
     "id": "289",
@@ -4132,5 +4132,18 @@
     "notes": "日本必買：角右衛門 三みだれ 特別純米。2026/12/18 實飲三みだれ 特別純米，實評 8.3/10。",
     "examples": "三みだれ 特別純米",
     "alias": "角右卫门 かくえもん Kakuemon さみだれ Samidare"
+  },
+  {
+    "id": "319",
+    "pref": "新潟",
+    "brand": "ヒメノイ",
+    "brew": "石塚酒造",
+    "drank": true,
+    "favorite": false,
+    "rec": "",
+    "rating": null,
+    "notes": "2026/12/19 實飲 mochimo 50，薄濁，沒很愛。",
+    "examples": "mochimo 50 純米大吟釀",
+    "alias": "Himenoi mochimo50 姫の井"
   }
 ]
