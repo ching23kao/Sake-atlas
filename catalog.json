@@ -371,10 +371,10 @@
     "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "rating": 7.9,
+    "notes": "2026/12/26 實飲 2027 羊年限定 純米大吟釀，實評 7.8～8.0/10，可以再點。",
+    "examples": "2027 羊年限定 純米大吟釀",
+    "alias": "Mizubasho 未年 干支"
   },
   {
     "id": "30",
@@ -423,10 +423,10 @@
     "drank": true,
     "favorite": false,
     "rec": "8–9",
-    "rating": null,
-    "notes": "",
-    "examples": "TRUE WHITE",
-    "alias": "Kankiku"
+    "rating": 7.9,
+    "notes": "2026/12/26 實飲 OCEAN99 橙海 純米吟釀 無濾過原酒，實評 7.8～8.0/10，可以再點。尾韻有點苦澀或酒精感。",
+    "examples": "TRUE WHITE、OCEAN99 橙海 純米吟釀 無濾過原酒",
+    "alias": "Kankiku Ocean 99 Arrival Toumi"
   },
   {
     "id": "34",
