@@ -1954,13 +1954,13 @@
     "pref": "神奈川",
     "brand": "雨降 AFURI",
     "brew": "吉川釀造",
-    "drank": false,
+    "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "",
-    "examples": "",
-    "alias": ""
+    "rating": 8.2,
+    "notes": "2026/12/26 實飲 RINGOSAN 77，實評 8.2/10。",
+    "examples": "RINGOSAN 77（藍瓶青蘋果標）",
+    "alias": "RINGOSAN77 りんごさん77 蘋果酸 青蘋果 吉川醸造"
   },
   {
     "id": "152",
