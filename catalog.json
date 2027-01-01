@@ -73,9 +73,9 @@
     "favorite": false,
     "rec": "8–9",
     "rating": null,
-    "notes": "",
-    "examples": "愛山 純米吟釀",
-    "alias": "Shisora"
+    "notes": "2027/01/02 記錄實飲愛心標（ハートラベル）純米吟釀 生酒。",
+    "examples": "愛山 純米吟釀、愛心標 純米吟釀 生酒",
+    "alias": "Shisora しそら ハートラベル"
   },
   {
     "id": "7",
@@ -385,9 +385,9 @@
     "favorite": false,
     "rec": "8–9",
     "rating": null,
-    "notes": "",
+    "notes": "2027/01/02 記錄實飲宵之風（宵の風）純米吟釀 無濾過生原酒。",
     "examples": "宵之風、純米吟釀生詰",
-    "alias": "Sara 彩来"
+    "alias": "Sara 彩来 宵の風 Yoinokaze"
   },
   {
     "id": "31",
@@ -4158,5 +4158,18 @@
     "notes": "2026/12/19 實飲山廢仕込 特別純米酒，覺得還好。",
     "examples": "山廢仕込 特別純米酒",
     "alias": "宮の雪 宮ノ雪 山廃仕込 Miya no Yuki Miyanoyuki"
+  },
+  {
+    "id": "321",
+    "pref": "秋田",
+    "brand": "栗林",
+    "brew": "栗林酒造店",
+    "drank": true,
+    "favorite": false,
+    "rec": "",
+    "rating": null,
+    "notes": "2027/01/02 記錄實飲黃標純米生酒。",
+    "examples": "金澤西根（黃標）純米生酒",
+    "alias": "りつりん Ritsurin 金沢西根 美郷錦"
   }
 ]
