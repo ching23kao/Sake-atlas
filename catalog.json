@@ -46,8 +46,8 @@
     "drank": true,
     "favorite": false,
     "rec": "8–9",
-    "rating": null,
-    "notes": "2027/01/03 冷飲 純米吟釀（白標紅兜、綠字）。",
+    "rating": 8.1,
+    "notes": "2027/01/03 冷飲 純米吟釀（白標紅兜、綠字）。實評約 8.1/10。",
     "examples": "NEWBORN 愛山、雄町；純米吟釀",
     "alias": ""
   },
@@ -124,8 +124,8 @@
     "drank": true,
     "favorite": false,
     "rec": "8–9",
-    "rating": null,
-    "notes": "2027/01/03 冷飲 酒未來 純米吟釀。",
+    "rating": 7.85,
+    "notes": "2027/01/03 冷飲 酒未來 純米吟釀。實評 7.8～7.9/10。",
     "examples": "酒未來純米吟釀、雄町純米吟釀",
     "alias": "Hanamura"
   },
@@ -163,8 +163,8 @@
     "drank": true,
     "favorite": false,
     "rec": "8–9",
-    "rating": null,
-    "notes": "2027/01/03 冷飲 酒未來 純米吟釀。",
+    "rating": 8.1,
+    "notes": "2027/01/03 冷飲 酒未來 純米吟釀。實評約 8.1/10。",
     "examples": "穀良都、Jr. のヒ蜜、酒未來 純米吟釀",
     "alias": "Kudoki Jozu"
   },
@@ -917,8 +917,8 @@
     "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "2027/01/03 冷飲 醇道一途 限定純米吟釀（疑似愛山，酒米待確認）。",
+    "rating": 8.1,
+    "notes": "2027/01/03 冷飲 醇道一途 限定純米吟釀（疑似愛山，酒米待確認）。實評約 8.1/10。",
     "examples": "醇道一途 愛山",
     "alias": ""
   },
@@ -943,8 +943,8 @@
     "drank": true,
     "favorite": false,
     "rec": "8–9",
-    "rating": null,
-    "notes": "2027/01/03 冷飲 三粒米（透明瓶綠標，疑似出羽燦燦，酒米待確認）。",
+    "rating": 7.9,
+    "notes": "2027/01/03 冷飲 三粒米（透明瓶綠標，疑似出羽燦燦，酒米待確認）。實評約 7.9/10。",
     "examples": "3粒（三粒米，透明瓶綠標）",
     "alias": "Ohmine"
   },
@@ -4180,8 +4180,8 @@
     "drank": true,
     "favorite": false,
     "rec": "",
-    "rating": null,
-    "notes": "2027/01/03 熱飲 つや姫 なんどでも 純米吟釀（黑色小瓶）。",
+    "rating": 7,
+    "notes": "2027/01/03 熱飲 つや姫 なんどでも 純米吟釀（黑色小瓶）。溫飲實評 7/10。",
     "examples": "つや姫 なんどでも 純米吟釀",
     "alias": "東之麓 東之麓酒造 艷姬 つや姫なんどでも Azuma no Fumoto Tsuyahime Nandodemo"
   }
