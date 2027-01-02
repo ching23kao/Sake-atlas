@@ -47,7 +47,7 @@
     "favorite": false,
     "rec": "8–9",
     "rating": null,
-    "notes": "已喝過，但未確認具體版本。",
+    "notes": "2027/01/03 冷飲 純米吟釀（白標紅兜、綠字）。",
     "examples": "NEWBORN 愛山、雄町；純米吟釀",
     "alias": ""
   },
@@ -125,7 +125,7 @@
     "favorite": false,
     "rec": "8–9",
     "rating": null,
-    "notes": "",
+    "notes": "2027/01/03 冷飲 酒未來 純米吟釀。",
     "examples": "酒未來純米吟釀、雄町純米吟釀",
     "alias": "Hanamura"
   },
@@ -164,8 +164,8 @@
     "favorite": false,
     "rec": "8–9",
     "rating": null,
-    "notes": "",
-    "examples": "穀良都、Jr. のヒ蜜",
+    "notes": "2027/01/03 冷飲 酒未來 純米吟釀。",
+    "examples": "穀良都、Jr. のヒ蜜、酒未來 純米吟釀",
     "alias": "Kudoki Jozu"
   },
   {
@@ -918,7 +918,7 @@
     "favorite": false,
     "rec": "",
     "rating": null,
-    "notes": "",
+    "notes": "2027/01/03 冷飲 醇道一途 限定純米吟釀（疑似愛山，酒米待確認）。",
     "examples": "醇道一途 愛山",
     "alias": ""
   },
@@ -944,8 +944,8 @@
     "favorite": false,
     "rec": "8–9",
     "rating": null,
-    "notes": "",
-    "examples": "3粒",
+    "notes": "2027/01/03 冷飲 三粒米（透明瓶綠標，疑似出羽燦燦，酒米待確認）。",
+    "examples": "3粒（三粒米，透明瓶綠標）",
     "alias": "Ohmine"
   },
   {
@@ -4171,5 +4171,18 @@
     "notes": "2027/01/02 記錄實飲黃標純米生酒。與紫宙愛心標相近，約 7.8～8.0/10。",
     "examples": "金澤西根（黃標）純米生酒",
     "alias": "りつりん Ritsurin 金沢西根 美郷錦"
+  },
+  {
+    "id": "322",
+    "pref": "山形",
+    "brand": "東の麓",
+    "brew": "東の麓酒造",
+    "drank": true,
+    "favorite": false,
+    "rec": "",
+    "rating": null,
+    "notes": "2027/01/03 熱飲 つや姫 なんどでも 純米吟釀（黑色小瓶）。",
+    "examples": "つや姫 なんどでも 純米吟釀",
+    "alias": "東之麓 東之麓酒造 艷姬 つや姫なんどでも Azuma no Fumoto Tsuyahime Nandodemo"
   }
 ]
